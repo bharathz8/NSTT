@@ -15,7 +15,9 @@
 }
 
 @layer base {
+  :root,
   html {
+    color-scheme: light only;
     background-color: #F8F7F4;
     color: #172B36;
     font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
