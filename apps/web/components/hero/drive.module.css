@@ -1,0 +1,229 @@
+.hero {
+  --top: #234664;
+  --mid: #ff9970;
+  --light: #ffdc92;
+  --ridge: #c67262;
+  --hill: #62465a;
+  --forest: #19354a;
+  --sun: #fff7cf;
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  min-height: max(760px, 96svh);
+  overflow: hidden;
+  color: white;
+  background: #082538;
+}
+.hero[data-sky="Morning"] {
+  --top: #197fb1;
+  --mid: #84d8ec;
+  --light: #fff4c6;
+  --ridge: #83b5bb;
+  --hill: #39788a;
+  --forest: #114657;
+}
+.hero[data-sky="Night"] {
+  --top: #061329;
+  --mid: #364082;
+  --light: #d287a3;
+  --ridge: #524976;
+  --hill: #282b52;
+  --forest: #131e38;
+  --sun: #e4f3ff;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene [data-depth] {
+  will-change: transform;
+}
+.scene stop,
+.scene path,
+.scene circle {
+  transition:
+    stop-color 1s,
+    fill 1s;
+}
+.stars {
+  opacity: 0;
+  transition: opacity 1s;
+}
+.hero[data-sky="Night"] .stars {
+  opacity: 1;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #051d30fa 0%, #051d30dc 23%, #051d3070 45%, transparent 68%),
+    linear-gradient(0deg, #031525eb, transparent 30%);
+}
+.copy {
+  padding: 112px 0 192px;
+}
+.copy h1 {
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.copy em {
+  color: #ffd396;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.09em;
+}
+.links {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff66;
+  border-radius: 8px;
+  padding: 15px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.links a:first-child {
+  background: #efc386;
+  color: #09283b;
+  border-color: transparent;
+}
+.links a:hover {
+  transform: translateY(-3px);
+  background: #ffffff24;
+}
+.links a:first-child:hover {
+  background: #ffd69d;
+}
+.bar {
+  position: absolute;
+  bottom: 96px;
+  width: 100%;
+}
+.controls {
+  display: flex;
+  border-radius: 30px;
+  border: 1px solid #ffffff4d;
+  background: #061e30a6;
+
+  padding: 3px;
+}
+.bar button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.bar button:hover {
+  background: #ffffff36;
+}
+.bar button[aria-pressed="true"] {
+  background: #efc386;
+  color: #062437;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(25px) rotateX(-10deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: arrive 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .copy h1 {
+    animation-delay: 0.08s;
+  }
+  .copy p:nth-child(3) {
+    animation-delay: 0.17s;
+  }
+  .links {
+    animation-delay: 0.25s;
+  }
+  @supports (animation-timeline: view()) {
+    .hero ~ section:not(:global(#journey-selector)) > div {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .scene {
+    width: 110%;
+    left: -10%;
+  }
+  .copy p {
+    max-width: 350px;
+  }
+  .links a {
+    padding: 13px 14px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    background: linear-gradient(#082538 45%, var(--top));
+  }
+  .scene {
+    inset: auto -100px 18px auto;
+    width: 810px;
+    height: 455px;
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+  .shade {
+    background:
+      linear-gradient(0deg, #031525 1%, transparent 19%),
+      linear-gradient(90deg, #051d3070, transparent 75%);
+  }
+  .copy {
+    padding: 108px 0 384px;
+  }
+  .copy h1 {
+    font-size: clamp(2.2rem, 10vw, 3.6rem);
+  }
+  .copy p:nth-child(3) {
+    margin-top: 15px;
+    font-size: 14px;
+  }
+  .links {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .links a {
+    font-size: 12px;
+    padding: 12px 10px;
+    gap: 5px;
+  }
+  .bar {
+    bottom: 65px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    transition: none !important;
+  }
+  .links a:hover {
+    transform: none;
+  }
+}

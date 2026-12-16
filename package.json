@@ -1,0 +1,29 @@
+{
+  "name": "ns-tours-and-travels",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ns-tours/api --filter @ns-tours/web dev",
+    "dev:web": "pnpm --filter @ns-tours/web dev",
+    "dev:api": "pnpm --filter @ns-tours/api dev",
+    "build": "pnpm --filter @ns-tours/shared build && pnpm --filter @ns-tours/api build && pnpm --filter @ns-tours/web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @ns-tours/shared test && pnpm --filter @ns-tours/api test",
+    "test:e2e": "pnpm --filter @ns-tours/web test:e2e",
+    "db:generate": "pnpm --filter @ns-tours/api db:generate",
+    "db:migrate": "pnpm --filter @ns-tours/api db:migrate",
+    "db:seed": "pnpm --filter @ns-tours/api db:seed",
+    "db:create-admin": "pnpm --filter @ns-tours/api db:create-admin",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,css}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  }
+}

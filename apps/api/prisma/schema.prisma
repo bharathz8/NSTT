@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EnquiryType {
+  GENERAL
+  CORPORATE
+}
+
+enum ServiceType {
+  LOCAL_TRAVEL
+  OUTSTATION_TRAVEL
+  AIRPORT_TRANSFER
+  CORPORATE_TRANSPORTATION
+  GROUP_TRAVEL
+}
+
+enum VehicleCategory {
+  SEDAN
+  SUV
+  INNOVA_CRYSTA
+  TEMPO_TRAVELLER
+  MINI_BUS
+  BUS
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUOTATION_SENT
+  NEGOTIATION
+  CONVERTED_WON
+  CLOSED_LOST
+}
+
+model AdminUser {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(160)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  displayName  String   @map("display_name") @db.VarChar(120)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  sessions      AdminSession[]
+  followUpNotes FollowUpNote[]
+  statusChanges LeadStatusHistory[]
+
+  @@map("admin_users")
+}
+
+model AdminSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  adminUserId String    @map("admin_user_id") @db.Uuid
+  tokenHash   String    @unique @map("token_hash") @db.VarChar(128)
+  expiresAt   DateTime  @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  revokedAt   DateTime? @map("revoked_at")
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+model Enquiry {
+  id                   String           @id @default(uuid()) @db.Uuid
+  referenceNumber      String           @unique @map("reference_number") @db.VarChar(32)
+  enquiryType          EnquiryType      @map("enquiry_type")
+  fullName             String           @map("full_name") @db.VarChar(120)
+  phone                String           @db.VarChar(24)
+  email                String?          @db.VarChar(160)
+  serviceType          ServiceType      @map("service_type")
+  travelDate           DateTime?        @map("travel_date")
+  pickupLocation       String?          @map("pickup_location") @db.VarChar(200)
+  destination          String?          @db.VarChar(200)
+  passengerCount       Int?             @map("passenger_count")
+  vehicleType          VehicleCategory? @map("vehicle_type")
+  message              String?          @db.Text
+  status               LeadStatus       @default(NEW)
+  privacyConsentAt     DateTime         @map("privacy_consent_at")
+  privacyPolicyVersion String           @map("privacy_policy_version") @db.VarChar(40)
+  createdAt            DateTime         @default(now()) @map("created_at")
+  updatedAt            DateTime         @updatedAt @map("updated_at")
+  archivedAt           DateTime?        @map("archived_at")
+  deletedAt            DateTime?        @map("deleted_at")
+
+  corporateDetails CorporateEnquiryDetails?
+  followUpNotes    FollowUpNote[]
+  statusHistory    LeadStatusHistory[]
+
+  @@index([status, createdAt])
+  @@index([serviceType, createdAt])
+  @@index([archivedAt, deletedAt, createdAt])
+  @@index([phone])
+  @@index([email])
+  @@map("enquiries")
+}
+
+model CorporateEnquiryDetails {
+  id               String           @id @default(uuid()) @db.Uuid
+  enquiryId        String           @unique @map("enquiry_id") @db.Uuid
+  companyName      String           @map("company_name") @db.VarChar(160)
+  location         String           @db.VarChar(200)
+  vehicleCount     Int?             @map("vehicle_count")
+  vehicleType      VehicleCategory? @map("vehicle_type")
+  requiredDuration String?          @map("required_duration") @db.VarChar(120)
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+
+  @@index([companyName])
+  @@map("corporate_enquiry_details")
+}
+
+model FollowUpNote {
+  id          String   @id @default(uuid()) @db.Uuid
+  enquiryId   String   @map("enquiry_id") @db.Uuid
+  adminUserId String   @map("admin_user_id") @db.Uuid
+  content     String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  enquiry   Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Restrict)
+
+  @@index([enquiryId, createdAt])
+  @@map("follow_up_notes")
+}
+
+model LeadStatusHistory {
+  id             String      @id @default(uuid()) @db.Uuid
+  enquiryId      String      @map("enquiry_id") @db.Uuid
+  previousStatus LeadStatus? @map("previous_status")
+  newStatus      LeadStatus  @map("new_status")
+  changedBy      String?     @map("changed_by") @db.Uuid
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  enquiry      Enquiry    @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  changedByUser AdminUser? @relation(fields: [changedBy], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId, createdAt])
+  @@map("lead_status_history")
+}
