@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const apiInternalUrl = process.env.API_INTERNAL_URL || "http://localhost:4000";
+const apiInternalUrl = process.env.API_INTERNAL_URL;
 
 const nextConfig: NextConfig = {
   images: {
@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["@ns-tours/shared"],
   async rewrites() {
+    if (!apiInternalUrl) {
+      return [];
+    }
     return [
       {
         source: "/api/v1/:path*",
