@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #0D506E;
-  --color-brand-dark: #082B3D;
-  --color-brand-accent: #C9A66B;
-  --color-brand-canvas: #F8F7F4;
-  --color-brand-text: #172B36;
-  --color-brand-surface: #FFFFFF;
-  --color-brand-muted: #52636D;
-  --color-brand-border: #E2DED5;
+  --color-brand-primary: #0d506e;
+  --color-brand-dark: #082b3d;
+  --color-brand-accent: #c9a66b;
+  --color-brand-canvas: #f8f7f4;
+  --color-brand-text: #172b36;
+  --color-brand-surface: #ffffff;
+  --color-brand-muted: #52636d;
+  --color-brand-border: #e2ded5;
 
   --font-display: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
@@ -18,9 +18,13 @@
   :root,
   html {
     color-scheme: light only;
-    background-color: #F8F7F4;
-    color: #172B36;
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    background-color: #f8f7f4;
+    color: #172b36;
+    font-family:
+      var(--font-manrope),
+      system-ui,
+      -apple-system,
+      sans-serif;
     scroll-behavior: smooth;
   }
 
@@ -36,7 +40,9 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     letter-spacing: -0.02em;
   }
 }
@@ -58,5 +64,157 @@
   .container-editorial {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@keyframes travel-in {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .travel-reveal {
+      animation: travel-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .planner-fields input,
+  main form :is(input:not([type="checkbox"]), select, textarea) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .planner-fields {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1rem 0.65rem;
+  }
+  .planner-fields > div:not(:nth-child(3), :nth-child(4)) {
+    grid-column: 1/-1;
+  }
+  .planner-fields label {
+    font-size: 10px;
+    letter-spacing: 0.035em;
+  }
+  .planner-fields input {
+    padding-inline: 10px;
+    min-height: 46px;
+  }
+  .planner-fields button {
+    min-height: 48px;
+  }
+  .planner-fields > div {
+    min-width: 0;
+  }
+}
+@media (max-width: 365px) {
+  .planner-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-fields > div {
+    grid-column: 1/-1;
+  }
+}
+.planner-fields button {
+  background: #082b3d;
+  color: white;
+  border-radius: 0.6rem;
+  min-height: 44px;
+}
+.planner-fields button:hover {
+  background: #0d506e;
+}
+.planner-fields button svg {
+  color: #f4c586;
+}
+.planner-fields input::placeholder {
+  color: #64727b;
+}
+body :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #0e88ad;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+header.border-b
+  nav[aria-label="Primary Navigation"]
+  a:is([aria-current="page"]:not([href="/get-quote"]), [data-section-active="true"]),
+header.border-b nav[aria-label="Primary Navigation"] a:hover:not([href="/get-quote"]) {
+  color: #855716;
+}
+header nav[aria-label="Primary Navigation"] > a:not([href="/get-quote"]) {
+  position: relative;
+}
+header nav[aria-label="Primary Navigation"] > a:not([href="/get-quote"])::after {
+  position: absolute;
+  content: "";
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  background: #e5b672;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+header
+  nav[aria-label="Primary Navigation"]
+  > a:not([href="/get-quote"]):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  header nav[aria-label="Primary Navigation"] > a::after {
+    transition: transform 0.25s ease;
+  }
+  .guide-copy:not([hidden]) {
+    animation: travel-in 0.32s ease-out;
+  }
+  @supports (animation-timeline: scroll()) {
+    header.border-b::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: linear-gradient(90deg, #0d506e, #d29c55);
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes read-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-reveal,
+  .guide-copy {
+    animation: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .planner-fields > div:last-child {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .planner-fields label {
+    font-size: 10px;
   }
 }

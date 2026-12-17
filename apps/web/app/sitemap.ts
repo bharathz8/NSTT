@@ -1,3 +1,4 @@
+import { SERVICE_META, SERVICE_TYPES } from "@ns-tours/shared";
 import type { MetadataRoute } from "next";
 import { businessConfig } from "@/config/business";
 
@@ -7,11 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/services",
-    "/services/local-travel",
-    "/services/outstation-travel",
-    "/services/airport-transfers",
-    "/services/corporate-transportation",
-    "/services/group-travel",
+    ...SERVICE_TYPES.map((service) => SERVICE_META[service].href),
+    "/careers",
     "/fleet",
     "/contact",
     "/get-quote",

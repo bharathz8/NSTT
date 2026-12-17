@@ -10,7 +10,9 @@
   display: flex;
   align-items: center;
   isolation: isolate;
-  min-height: max(760px, 96svh);
+  min-height: clamp(690px, 96svh, 1050px);
+  container-type: size;
+  height: max(690px, min(96svh, 1050px), min(44vw, 1250px));
   overflow: hidden;
   color: white;
   background: #082538;
@@ -34,9 +36,10 @@
 }
 .scene {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: max(100%, 171.43cqh);
+  height: max(100%, 58.333cqw);
+  left: min(0px, calc(74% - 126.86cqh));
+  top: min(0px, calc(68% - 39.6667cqw));
   pointer-events: none;
 }
 .scene [data-depth] {
@@ -60,14 +63,14 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #051d30fa 0%, #051d30dc 23%, #051d3070 45%, transparent 68%),
+    linear-gradient(90deg, #051d30fa 0%, #051d30dc 23%, #051d308c 46%, transparent 70%),
     linear-gradient(0deg, #031525eb, transparent 30%);
 }
 .copy {
-  padding: 112px 0 192px;
+  padding: 108px 0 165px;
 }
 .copy h1 {
-  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-size: clamp(2.6rem, min(5.5vw, 8.6cqh), 5.5rem);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
@@ -88,9 +91,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #ffffff0d;
+  background: #051d305c;
   border: 1px solid #ffffff66;
-  border-radius: 8px;
+  border-radius: 999px;
   padding: 15px 24px;
   font-size: 14px;
   font-weight: 600;
@@ -125,11 +128,15 @@
 }
 .bar button {
   cursor: pointer;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
   transition: background 0.3s;
 }
 
@@ -137,6 +144,7 @@
   background: #ffffff36;
 }
 .bar button[aria-pressed="true"] {
+  padding-inline: 14px;
   background: #efc386;
   color: #062437;
 }
@@ -159,18 +167,16 @@
   .links {
     animation-delay: 0.25s;
   }
-  @supports (animation-timeline: view()) {
-    .hero ~ section:not(:global(#journey-selector)) > div {
-      animation: arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 22%;
-    }
+}
+@media (min-width: 768px) and (max-width: 1250px) {
+  .bar {
+    bottom: 80px;
   }
 }
 @media (max-width: 1000px) {
-  .scene {
-    width: 110%;
-    left: -10%;
+  .hero {
+    height: clamp(700px, 80svh, 790px);
+    min-height: 0;
   }
   .copy p {
     max-width: 350px;
@@ -180,15 +186,17 @@
     font-size: 13px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hero {
+    container-type: normal;
+    height: auto;
     min-height: 0;
     background: linear-gradient(#082538 45%, var(--top));
   }
   .scene {
-    inset: auto -100px 18px auto;
-    width: 810px;
-    height: 455px;
+    inset: auto -88px 29px auto;
+    width: max(720px, 115vw);
+    height: max(420px, 67.08vw);
     mask-image: linear-gradient(transparent, #000 32%);
   }
   .shade {
@@ -197,10 +205,10 @@
       linear-gradient(90deg, #051d3070, transparent 75%);
   }
   .copy {
-    padding: 108px 0 384px;
+    padding: 95px 0 max(368px, 58vw);
   }
   .copy h1 {
-    font-size: clamp(2.2rem, 10vw, 3.6rem);
+    font-size: clamp(1.85rem, 9.8vw, 3.4rem);
   }
   .copy p:nth-child(3) {
     margin-top: 15px;
@@ -217,6 +225,20 @@
   }
   .bar {
     bottom: 65px;
+  }
+}
+@media (max-width: 345px) {
+  .links a {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+  .links a svg {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .bar button span {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

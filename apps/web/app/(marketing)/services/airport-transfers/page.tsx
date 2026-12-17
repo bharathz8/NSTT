@@ -17,8 +17,6 @@ export default function AirportTransfersPage() {
         headline: "Coordinated Arrivals & Departures",
         heroDescription:
           "Smooth, comfortable airport pickups and drops tailored around your terminal, flight timing and luggage needs.",
-        image: "/images/service-airport.jpg",
-        imageAlt: "Modern international airport terminal concourse",
         overview: [
           "The start and end of a flight should feel calm and predictable. Whether you are heading to the terminal for an early morning departure or arranging a pickup for visiting colleagues and family, we coordinate airport transfers around your schedule.",
           "Share your pickup address, terminal or airport name, travel date and luggage details when requesting a quotation.",

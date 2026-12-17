@@ -16,6 +16,9 @@ export const SERVICE_TYPES = [
   "AIRPORT_TRANSFER",
   "CORPORATE_TRANSPORTATION",
   "GROUP_TRAVEL",
+  "SELF_DRIVE_RENTAL",
+  "INSTITUTIONAL_TENDERS",
+  "PACKAGE_TRIPS",
 ] as const;
 export type ServiceType = (typeof SERVICE_TYPES)[number];
 
@@ -27,6 +30,8 @@ export const SERVICE_META: Record<
     slug: string;
     href: string;
     enquiryPrompt: string;
+    notesHint?: string;
+    destinationField?: { label: string; placeholder: string };
   }
 > = {
   LOCAL_TRAVEL: {
@@ -56,6 +61,33 @@ export const SERVICE_META: Record<
     slug: "corporate-transportation",
     href: "/services/corporate-transportation",
     enquiryPrompt: "corporate transportation",
+  },
+  SELF_DRIVE_RENTAL: {
+    label: "Self-Drive Car Rentals",
+    shortLabel: "Self-Drive",
+    slug: "self-drive-car-rentals",
+    href: "/services/self-drive-car-rentals",
+    enquiryPrompt: "self-drive car rentals",
+    destinationField: { label: "Return Location", placeholder: "Where will you return the car?" },
+    notesHint: "Pickup and return dates, times, locations and estimated distance",
+  },
+  INSTITUTIONAL_TENDERS: {
+    label: "Institutional Tenders",
+    shortLabel: "Tenders",
+    slug: "institutional-tenders",
+    href: "/services/institutional-tenders",
+    enquiryPrompt: "institutional tenders",
+    destinationField: { label: "School or College", placeholder: "Institution and campus" },
+    notesHint:
+      "School or college name, tender reference, deadline, routes, total riders and duration",
+  },
+  PACKAGE_TRIPS: {
+    label: "Package Trips",
+    shortLabel: "Packages",
+    slug: "package-trips",
+    href: "/services/package-trips",
+    enquiryPrompt: "package trips",
+    notesHint: "Destinations, number of days, budget and preferred package inclusions",
   },
   GROUP_TRAVEL: {
     label: "Group Travel",
@@ -89,7 +121,8 @@ export const VEHICLE_META: Record<
     label: "Sedan",
     indicativeCapacity: "Indicative: up to 4 passengers",
     useCases: ["Airport transfers", "Executive city travel", "Solo & couple trips"],
-    summary: "Comfortable, quiet cabin suited for city commutes, airport pickups and business meetings.",
+    summary:
+      "Comfortable, quiet cabin suited for city commutes, airport pickups and business meetings.",
   },
   SUV: {
     label: "SUV",
@@ -101,25 +134,29 @@ export const VEHICLE_META: Record<
     label: "Innova / Crysta",
     indicativeCapacity: "Indicative: up to 6–7 passengers",
     useCases: ["Corporate executive travel", "Long-distance outstation", "VIP airport transfers"],
-    summary: "Refined multi-purpose travel with generous legroom for extended journeys and business guests.",
+    summary:
+      "Refined multi-purpose travel with generous legroom for extended journeys and business guests.",
   },
   TEMPO_TRAVELLER: {
     label: "Tempo Traveller",
     indicativeCapacity: "Indicative: 12–17 passengers",
     useCases: ["Family group tours", "Team offsites", "Pilgrimage & weekend retreats"],
-    summary: "Coordinated group seating with ample luggage space so everyone travels together comfortably.",
+    summary:
+      "Coordinated group seating with ample luggage space so everyone travels together comfortably.",
   },
   MINI_BUS: {
     label: "Mini Bus",
     indicativeCapacity: "Indicative: 20–27 passengers",
     useCases: ["Medium corporate groups", "Wedding guest transport", "Event shuttles"],
-    summary: "Reliable mid-size group transport for conferences, celebrations and institutional outings.",
+    summary:
+      "Reliable mid-size group transport for conferences, celebrations and institutional outings.",
   },
   BUS: {
     label: "Bus",
     indicativeCapacity: "Indicative: 35–49 passengers",
     useCases: ["Large employee shuttles", "Educational & tour groups", "Multi-city group charters"],
-    summary: "Full-scale coach transportation for large delegations, corporate events and group itineraries.",
+    summary:
+      "Full-scale coach transportation for large delegations, corporate events and group itineraries.",
   },
 };
 

@@ -37,7 +37,7 @@ export default function GetQuotePage() {
                 Corporate or Multi-Vehicle Requirement?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#52636D]">
-                For employee transportation, dedicated monthly vehicles or project site mobility,
+                For employee transportation, yearly vehicle contracts or project site mobility,
                 use our dedicated corporate enquiry form.
               </p>
               <Link
@@ -49,12 +49,9 @@ export default function GetQuotePage() {
             </div>
 
             <div className="rounded-lg border border-[#E2DED5] bg-[#F8F7F4] p-6 text-sm text-[#52636D]">
-              <h3 className="font-semibold text-[#172B36]">What happens after you submit?</h3>
-              <ul className="mt-3 space-y-2">
-                <li>• You receive an immediate enquiry reference number.</li>
-                <li>• Your details are securely logged for our operations team.</li>
-                <li>• We review your route, dates and vehicle preferences before contacting you.</li>
-              </ul>
+              <h3 className="font-semibold text-[#172B36]">Prefer to speak to someone?</h3>
+              <p className="mt-3 leading-relaxed">Our Bengaluru office is open from 10 AM to 6 PM. Have your dates, pickup location and group size ready.</p>
+              <Link href="/contact" className="mt-4 inline-block font-semibold text-brand-primary underline underline-offset-4">Contact the team</Link>
             </div>
           </aside>
         </div>

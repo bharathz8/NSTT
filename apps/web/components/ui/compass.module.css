@@ -1,0 +1,108 @@
+.stage {
+  width: 100%;
+  aspect-ratio: 1;
+  perspective: 800px;
+  position: relative;
+  user-select: none;
+}
+.case,
+.face,
+.hand,
+.hub,
+.dial,
+.case:before,
+.face:after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.case {
+  --brass: conic-gradient(
+    from 15deg,
+    #a87231,
+    #fff0be 12%,
+    #a07436 22%,
+    #fae2a7 32%,
+    #926229 45%,
+    #f8dc9e 54%,
+    #935321 68%,
+    #ffedb4 82%,
+    #c0853c
+  );
+  background: var(--brass);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch, 15deg)) rotateY(var(--yaw, -9deg)) rotateZ(-12deg);
+  box-shadow:
+    inset 0 0 0 1px #fae6a7,
+    inset 0 0 0 4px #58321055,
+    0 3px #ac7839,
+    0 6px #835422,
+    0 9px #63401d,
+    0 11px #452b12,
+    0 27px 32px -8px #00111fb0;
+}
+.case:before {
+  content: "";
+  inset: 3%;
+  background: var(--brass);
+  transform: rotate(95deg);
+  border: 1px solid #6d481f;
+  box-shadow: 0 0 0 1px #fff1c988;
+}
+.face {
+  inset: 6%;
+  background: radial-gradient(circle at 32% 24%, #194965, #071d2e 70%);
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 5px 12px #000c,
+    0 0 0 2px #69401e;
+}
+.dial {
+  width: 100%;
+}
+.face:before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#d6b678 0deg 0.75deg, transparent 0.75deg 3deg);
+  mask-image: radial-gradient(circle, transparent 65%, #000 65.5%);
+}
+.face:after {
+  content: "";
+  inset: 1%;
+  background: linear-gradient(135deg, #ffffff40, transparent 37%, #ffffff0a 56%, transparent 57%);
+  transform: translateZ(14px);
+}
+.hand {
+  filter: drop-shadow(3px 4px 2px #0008);
+}
+.hub {
+  inset: 44%;
+  background: var(--brass);
+  border: 2px solid #805828;
+  transform: translateZ(12px);
+  box-shadow: 0 2px 4px #00182c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case {
+    transition: transform 0.42s ease-out;
+  }
+  .hand {
+    transition: transform 0.9s cubic-bezier(0.23, 1.56, 0.42, 1);
+  }
+  .dial {
+    animation: align 0.95s ease-out;
+  }
+  @keyframes align {
+    from {
+      transform: rotate(-28deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case {
+    transform: rotateX(15deg) rotateY(-9deg) rotateZ(-12deg);
+  }
+}

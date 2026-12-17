@@ -27,13 +27,13 @@ const FAQS = [
   },
   {
     q: "How will my enquiry be handled?",
-    a: "Once you submit an enquiry, you receive a unique reference number and your request is logged for our operations team. A coordinator reviews your requirements and contacts you via your preferred phone, WhatsApp or email channel to discuss options and share a quotation.",
+    a: "A coordinator reviews your pickup point, schedule, group size and luggage before suggesting a vehicle and preparing a quote. For a direct conversation, call or message the team on WhatsApp.",
   },
 ];
 
 export function FaqSection() {
   return (
-    <section className="border-t border-[#E2DED5] bg-white py-20 md:py-28">
+    <section className="border-t border-[#E2DED5] bg-white py-8 md:py-16">
       <div className="container-editorial">
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
@@ -41,15 +41,19 @@ export function FaqSection() {
               Frequently Asked Questions
             </p>
             <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#172B36] sm:text-4xl">
-              Planning &amp; Enquiry Details
+              Before you book
             </h2>
           </div>
 
-          <Accordion.Root type="single" collapsible className="mt-10 divide-y divide-[#E2DED5] border-y border-[#E2DED5]">
+          <Accordion.Root
+            type="single"
+            collapsible
+            className="mt-5 divide-y divide-[#E2DED5] border-y border-[#E2DED5]"
+          >
             {FAQS.map((item, idx) => (
               <Accordion.Item key={item.q} value={`faq-${idx}`} className="py-1">
                 <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-[#172B36] transition hover:text-[#0D506E] focus-visible:outline-2 focus-visible:outline-[#C9A66B]">
+                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-3 md:py-5 text-left text-sm md:text-base font-semibold text-[#172B36] transition hover:text-[#0D506E] focus-visible:outline-2 focus-visible:outline-[#C9A66B]">
                     <span>{item.q}</span>
                     <ChevronDown className="h-5 w-5 shrink-0 text-[#0D506E] transition-transform duration-200 group-data-[state=open]:rotate-180" />
                   </Accordion.Trigger>

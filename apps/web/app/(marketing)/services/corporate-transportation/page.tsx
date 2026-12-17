@@ -1,3 +1,5 @@
+import { servicePhotos } from "@/config/photos";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Briefcase, Building, Car, FileCheck2, HardHat, Layers } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -33,7 +35,7 @@ const OFFERINGS = [
   {
     title: "Contract Transportation",
     description:
-      "Monthly and multi-month transportation engagements tailored to procurement and administration requirements.",
+      "Yearly contracts for recurring routes. Share your start date, shift timings and expected passenger count.",
     icon: FileCheck2,
   },
   {
@@ -56,7 +58,7 @@ export default function CorporateTransportationPage() {
       <PageHeader
         eyebrow="Corporate Solutions"
         title="Corporate & Employee Transportation"
-        description="Structured mobility enquiries for HR, administration, operations and procurement teams."
+        description="We serve 12+ corporate clients with employee pickups, business travel and yearly transport contracts."
         breadcrumbs={[
           { label: "Services", href: "/services" },
           { label: "Corporate Transportation" },
@@ -82,8 +84,7 @@ export default function CorporateTransportationPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#082B3D] shadow-md">
               <EditorialVisual
-                src="/images/service-corporate.jpg"
-                alt="Modern corporate business district"
+                {...servicePhotos.CORPORATE_TRANSPORTATION}
                 fallbackTitle="Corporate Transportation"
                 fallbackSubtitle="Employee commutes, executive travel and contract mobility"
               />
@@ -95,17 +96,12 @@ export default function CorporateTransportationPage() {
           {OFFERINGS.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="rounded-lg border border-[#E2DED5] bg-white p-6"
-              >
+              <div key={item.title} className="rounded-lg border border-[#E2DED5] bg-white p-6">
                 <Icon className="h-5 w-5 text-[#0D506E]" />
                 <h3 className="font-editorial mt-4 text-xl font-semibold text-[#172B36]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#52636D]">
-                  {item.description}
-                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#52636D]">{item.description}</p>
               </div>
             );
           })}
@@ -114,7 +110,7 @@ export default function CorporateTransportationPage() {
 
       <section
         id="corporate-enquiry"
-        className="border-t border-[#E2DED5] bg-white py-16 md:py-24"
+        className="scroll-mt-20 border-t border-[#E2DED5] bg-white py-16 md:py-24"
       >
         <div className="container-editorial">
           <div className="mx-auto max-w-3xl">
@@ -130,7 +126,9 @@ export default function CorporateTransportationPage() {
                 your requirements and contact you.
               </p>
             </div>
-            <CorporateEnquiryForm />
+            <Suspense fallback={<p>Loading form...</p>}>
+              <CorporateEnquiryForm />
+            </Suspense>
           </div>
         </div>
       </section>

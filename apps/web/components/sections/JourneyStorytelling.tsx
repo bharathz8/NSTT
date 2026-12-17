@@ -1,163 +1,98 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Compass, Plane, Building2, Mountain } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Plus, Minus } from "lucide-react";
+import { TravelCompass } from "../ui/TravelCompass";
 
-const STORY_CHAPTERS = [
+const guides = [
   {
-    step: "01",
-    title: "City Streets",
-    subtitle: "Calm urban mobility",
-    description:
-      "Navigate busy business districts, meetings and daily schedules in clean, air-conditioned comfort.",
-    icon: Building2,
+    title: "An airport pickup",
+    bearing: 42,
+    text: "Share your flight number, arrival time and terminal. Include the number of large bags so we can match the boot space to your group.",
+    link: "Plan an airport transfer",
+    href: "/get-quote?service=AIRPORT_TRANSFER",
   },
   {
-    step: "02",
-    title: "Scenic Highways",
-    subtitle: "Intercity connectivity",
-    description:
-      "Smooth long-distance highway travel designed for families, groups and intercity business trips.",
-    icon: Compass,
+    title: "A weekend away",
+    bearing: 130,
+    text: "Tell us your departure city, preferred stops and return time. We can plan a one-way transfer or keep a vehicle with you for the return journey.",
+    link: "Plan an outstation trip",
+    href: "/get-quote?service=OUTSTATION_TRAVEL",
   },
   {
-    step: "03",
-    title: "Mountain Landscapes",
-    subtitle: "Unhurried getaways",
-    description:
-      "Experienced travel support for hill-station retreats, scenic passes and memorable weekend escapes.",
-    icon: Mountain,
+    title: "A wedding or group event",
+    bearing: 221,
+    text: "List the venues, pickup windows and guests at each stop. Flag anyone who needs easier boarding so the team can suggest a suitable vehicle.",
+    link: "Arrange group travel",
+    href: "/get-quote?service=GROUP_TRAVEL",
   },
   {
-    step: "04",
-    title: "Airport & Business Travel",
-    subtitle: "Coordinated transitions",
-    description:
-      "Dependable pickups and drops connecting terminals, hotels and corporate campuses seamlessly.",
-    icon: Plane,
+    title: "A daily office commute",
+    bearing: 315,
+    text: "Start with your office location, shift timings and headcount for each route. Include the expected start date if you need a yearly contract.",
+    link: "Discuss employee transport",
+    href: "/services/corporate-transportation#corporate-enquiry",
   },
 ];
 
 export function JourneyStorytelling() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const routeLineRef = useRef<SVGPathElement>(null);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || !sectionRef.current) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      if (routeLineRef.current) {
-        const length = routeLineRef.current.getTotalLength();
-        gsap.set(routeLineRef.current, { strokeDasharray: length, strokeDashoffset: length });
-        gsap.to(routeLineRef.current, {
-          strokeDashoffset: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            end: "bottom 75%",
-            scrub: 0.6,
-          },
-        });
-      }
-
-      gsap.from(".story-card", {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.14,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 68%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
+  const [active, setActive] = useState(0);
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden bg-[#F8F7F4] py-20 md:py-28"
-      aria-labelledby="storytelling-heading"
-    >
-      <div className="container-editorial">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0D506E]">
-            The Experience
-          </p>
-          <h2
-            id="storytelling-heading"
-            className="font-editorial mt-3 text-3xl font-semibold text-[#172B36] sm:text-4xl lg:text-5xl"
-          >
-            Wherever Life Takes You.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#52636D]">
-            Different journeys call for different pacing—our transportation adapts to the road
-            ahead.
-          </p>
-        </div>
-
-        {/* Animated route connector on desktop */}
-        <div className="relative mt-14">
-          <svg
-            className="pointer-events-none absolute left-0 right-0 top-10 hidden h-12 w-full lg:block"
-            viewBox="0 0 1200 48"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 100 24 C 300 4, 450 44, 600 24 C 750 4, 900 44, 1100 24"
-              stroke="#E2DED5"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <path
-              ref={routeLineRef}
-              d="M 100 24 C 300 4, 450 44, 600 24 C 750 4, 900 44, 1100 24"
-              stroke="#C9A66B"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {STORY_CHAPTERS.map((chapter) => {
-              const Icon = chapter.icon;
-              return (
-                <div
-                  key={chapter.step}
-                  className="story-card relative rounded-lg border border-[#E2DED5] bg-white p-6 shadow-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#082B3D] text-[#C9A66B]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-editorial text-2xl font-semibold text-[#E2DED5]">
-                      {chapter.step}
-                    </span>
-                  </div>
-                  <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#0D506E]">
-                    {chapter.subtitle}
-                  </p>
-                  <h3 className="font-editorial mt-1.5 text-xl font-semibold text-[#172B36]">
-                    {chapter.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#52636D]">
-                    {chapter.description}
-                  </p>
-                </div>
-              );
-            })}
+    <section aria-labelledby="trip-guide" className="bg-brand-canvas py-8 md:py-16">
+      <div className="container-editorial grid items-center gap-7 md:grid-cols-2 md:gap-16">
+        <div className="relative grid grid-cols-[1fr_82px] items-center gap-4 md:block">
+          <div>
+            <p className="text-xs font-bold tracking-[.18em] text-brand-primary uppercase">
+              Trip guide
+            </p>
+            <h2
+              id="trip-guide"
+              className="font-editorial mt-3 text-3xl font-semibold text-balance text-brand-dark lg:text-[2.7rem]"
+            >
+              What are you planning?
+            </h2>
           </div>
+          <div className="relative mx-auto w-full md:mt-10 md:w-52 lg:w-60">
+            <div
+              className="pointer-events-none absolute -inset-[10%] hidden rounded-full border border-dashed border-brand-accent/60 md:block"
+              aria-hidden
+            />
+            <TravelCompass bearing={guides[active]!.bearing} />
+          </div>
+        </div>
+        <div className="divide-y divide-brand-border border-y border-brand-border">
+          {guides.map(({ title, text, href, link }, i) => {
+            const open = active === i;
+            return (
+              <div key={title}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`guide-${i}`}
+                    aria-disabled={open}
+                    onClick={() => setActive(i)}
+                    className="flex w-full items-center gap-4 py-4 text-left font-semibold text-brand-dark hover:text-brand-primary"
+                  >
+                    <span className="font-editorial text-lg text-[#906229]">0{i + 1}</span>
+                    <span className="flex-1 text-base sm:text-lg">{title}</span>
+                    {open ? <Minus size={18} /> : <Plus size={18} />}
+                  </button>
+                </h3>
+                <div hidden={!open} id={`guide-${i}`} className="guide-copy pb-6 pl-10">
+                  <p className="max-w-md text-[15px] leading-relaxed text-brand-muted">{text}</p>
+                  <Link
+                    href={href}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-primary hover:underline"
+                  >
+                    {link}
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

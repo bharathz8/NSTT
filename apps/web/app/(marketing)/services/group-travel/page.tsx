@@ -17,8 +17,6 @@ export default function GroupTravelPage() {
         headline: "Travel Together in Spacious Comfort",
         heroDescription:
           "Coordinated Tempo Travellers, mini buses and buses for family tours, celebrations, institutional trips and team offsites.",
-        image: "/images/service-group.jpg",
-        imageAlt: "Panoramic mountain pass road overlooking green valleys",
         overview: [
           "Travelling as a group is far more enjoyable when everyone shares the same journey. Instead of splitting across multiple cars, our group transportation options keep families, colleagues and guests together.",
           "Tell us your group size, itinerary and preferred dates so our coordinators can recommend the right vehicle category.",

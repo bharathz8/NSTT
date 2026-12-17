@@ -22,7 +22,7 @@ export function CinematicHero() {
         <div className={styles.copy}>
           <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[.26em] text-[#ffd392]">
             <span className="h-px w-10 bg-current" />
-            Travel with confidence
+            Bengaluru & beyond
           </p>
           <h1 className="font-editorial mt-5 font-semibold">
             Every Journey.
@@ -32,10 +32,10 @@ export function CinematicHero() {
             Experience.
           </h1>
           <p className="mt-6 max-w-[28rem] text-base leading-relaxed text-white/90 sm:text-lg">
-            From daily commutes to mountain getaways, travel in comfort with NS Tours and Travels.
+            From office pickups to weekend getaways, our Bengaluru team has completed 40,000+ trips.
           </p>
           <div className={styles.links}>
-            <Link href="/get-quote">
+            <Link href="#journey-selector">
               Plan Your Journey <ArrowRight size={17} />
             </Link>
             <Link href="/services">Explore Our Services</Link>
@@ -48,7 +48,7 @@ export function CinematicHero() {
             href="#journey-selector"
             className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em]"
           >
-            <ChevronDown size={16} /> Scroll
+            <ChevronDown size={16} /> Trip planner
           </a>
 
           <div className={styles.controls} role="group" aria-label="Scene lighting">
@@ -62,6 +62,7 @@ export function CinematicHero() {
                 onClick={() => setSky(name)}
               >
                 <Icon size={17} />
+                {sky === name && <span>{name}</span>}
               </button>
             ))}
           </div>

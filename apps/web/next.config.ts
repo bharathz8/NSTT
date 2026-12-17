@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const apiInternalUrl = process.env.API_INTERNAL_URL;
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },

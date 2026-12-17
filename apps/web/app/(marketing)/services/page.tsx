@@ -6,7 +6,7 @@ import { FinalConversionSection } from "@/components/sections/FinalConversionSec
 export const metadata: Metadata = {
   title: "Travel Services",
   description:
-    "Explore Local Travel, Outstation Travel, Airport Transfers, Corporate Transportation and Group Travel services from NS Tours and Travels.",
+    "Explore self-drive car rentals, package trips, school and college tenders, local and outstation travel, airport transfers and group or corporate transport.",
   alternates: { canonical: "/services" },
 };
 
@@ -14,9 +14,11 @@ export default function ServicesOverviewPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our Services"
-        title="Passenger & Corporate Transportation Services"
-        description="Choose the travel service that fits your schedule—from short city transfers to long-term corporate vehicle arrangements."
+        panorama="services"
+        eyebrow="Bengaluru & beyond"
+        title="Travel services"
+        accent="& car rentals"
+        description="Drive yourself, plan a group holiday or request a transport quote for your business, school or college."
         breadcrumbs={[{ label: "Services" }]}
       />
       <TravelServicesSection />

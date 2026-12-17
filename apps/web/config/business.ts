@@ -5,19 +5,28 @@ import {
   type ServiceType,
 } from "@ns-tours/shared";
 
-const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+const phone = process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91 91488 39097";
+const address =
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  "#2, 31st Cross, 22nd Main, near Murugan Temple, Thilak Nagar, Jayanagar, Bengaluru 560041";
 
 export const businessConfig = {
   name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "NS Tours and Travels",
-  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91 00000 00000 (Demo)",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "910000000000",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "enquiries@nstours.example.com",
-  address:
-    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-    "Demo Office Address — To Be Confirmed by Client",
+  phone,
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || phone.replace(/\D/g, ""),
+  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "nstoursandtravels2623@gmail.com",
+  address,
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address),
+  hours: "10 AM to 6 PM",
+  gstin: "29AAYFN0563F1ZT",
+  leadership: [
+    { name: "R Vivek", role: "Founder & Managing Partner", initials: "RV" },
+    { name: "Kiran S", role: "Founder", initials: "KS" },
+    { name: "Vinod Khar", role: "Co-founder", initials: "VK" },
+  ],
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   privacyPolicyVersion: process.env.NEXT_PUBLIC_PRIVACY_POLICY_VERSION || "1.0-draft",
-  demoMode: isDemoMode,
+  demoMode: process.env.NEXT_PUBLIC_DEMO_MODE === "true",
   social: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",

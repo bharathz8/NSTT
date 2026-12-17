@@ -17,8 +17,6 @@ export default function LocalTravelPage() {
         headline: "Calm, Flexible City & Day Travel",
         heroDescription:
           "Point-to-point urban rides, multi-stop business days and personal family schedules handled with comfort and care.",
-        image: "/images/service-local.jpg",
-        imageAlt: "Clean urban avenue at golden hour",
         overview: [
           "Navigating city schedules requires flexibility and dependable coordination. Whether you are attending back-to-back meetings, hosting visiting relatives or planning a full day of local errands, our local travel service adapts to your itinerary.",
           "Share your pickup area, approximate duration and passenger count to receive a clear quotation tailored to your day.",

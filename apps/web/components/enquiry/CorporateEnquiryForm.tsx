@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -14,6 +15,9 @@ import {
 import { businessConfig } from "@/config/business";
 
 export function CorporateEnquiryForm() {
+  const params = useSearchParams();
+  const fleetSize = Number(params.get("passengers"));
+  const start = params.get("date");
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<{
     referenceNumber: string;
@@ -28,6 +32,10 @@ export function CorporateEnquiryForm() {
     resolver: zodResolver(corporateEnquirySchema),
     defaultValues: {
       enquiryType: "CORPORATE",
+      location: params.get("pickup") ?? "",
+      companyName: params.get("destination") ?? "",
+      vehicleCount: Number.isInteger(fleetSize) && fleetSize > 0 ? fleetSize : undefined,
+      message: start && /^\d{4}-\d{2}-\d{2}$/.test(start) ? "Requested start date: " + start : "",
       privacyPolicyVersion: businessConfig.privacyPolicyVersion,
       website: "",
     },
@@ -42,6 +50,10 @@ export function CorporateEnquiryForm() {
         body: JSON.stringify(data),
       });
       const body = await res.json();
+      if (body?.demoMode) {
+        setServerError(body.message);
+        return;
+      }
       if (!res.ok) {
         setServerError(
           body?.error?.message || "Unable to submit corporate enquiry. Please review your details.",
@@ -242,7 +254,7 @@ export function CorporateEnquiryForm() {
             id="ce-duration"
             type="text"
             {...register("requiredDuration")}
-            placeholder="e.g. 6 months, ongoing monthly, 3-day event"
+            placeholder="e.g. yearly contract or 3-day event"
             className="mt-1.5 w-full rounded-md border border-[#E2DED5] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#172B36] focus:border-[#0D506E] focus:bg-white focus:outline-none"
           />
         </div>

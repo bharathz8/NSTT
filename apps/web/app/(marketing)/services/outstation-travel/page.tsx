@@ -17,8 +17,6 @@ export default function OutstationTravelPage() {
         headline: "Intercity Highways & Memorable Getaways",
         heroDescription:
           "Travel between cities, hill stations and weekend destinations in spacious, highway-ready comfort.",
-        image: "/images/service-outstation.jpg",
-        imageAlt: "Scenic highway curving through misty green mountains",
         overview: [
           "Outstation journeys are best enjoyed when the travel itself feels unhurried and comfortable. From one-way intercity drops to multi-day family vacations, we coordinate vehicles suited to highway distances and mountain terrain.",
           "Tell us your pickup city, destination, travel dates and passenger count, and our team will prepare an outstation travel quotation for your itinerary.",

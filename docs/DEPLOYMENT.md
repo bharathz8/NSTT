@@ -1,6 +1,8 @@
 # Deployment, Backup & Operations Guide
 
 ## Database Migrations
+
+The first migration captures the original schema. For an existing database created with db push, verify that it matches the baseline before marking it applied with `pnpm --filter @ns-tours/api exec prisma migrate resolve --applied 20261216000000_baseline`. Skip this step on an empty database. The next migration adds the three service types. Deploy it before accepting new service enquiries.
 Apply Prisma migrations in production:
 ```bash
 pnpm --filter @ns-tours/api db:migrate

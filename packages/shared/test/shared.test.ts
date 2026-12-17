@@ -12,16 +12,19 @@ import {
 } from "../src/index.js";
 
 describe("shared validation schemas", () => {
-  it("validates a valid general local travel enquiry", () => {
-    const result = generalEnquirySchema.safeParse({
-      enquiryType: "GENERAL",
-      fullName: "Aarav Sharma",
-      phone: "+91 98765 43210",
-      serviceType: "LOCAL_TRAVEL",
-      privacyConsent: true,
-    });
-    expect(result.success).toBe(true);
-  });
+  it.each(["LOCAL_TRAVEL", "SELF_DRIVE_RENTAL", "INSTITUTIONAL_TENDERS", "PACKAGE_TRIPS"])(
+    "accepts %s enquiries",
+    (serviceType) => {
+      const result = generalEnquirySchema.safeParse({
+        enquiryType: "GENERAL",
+        fullName: "Aarav Sharma",
+        phone: "+91 98765 43210",
+        serviceType,
+        privacyConsent: true,
+      });
+      expect(result.success).toBe(true);
+    },
+  );
 
   it("requires pickupLocation for outstation and airport enquiries", () => {
     const result = generalEnquirySchema.safeParse({

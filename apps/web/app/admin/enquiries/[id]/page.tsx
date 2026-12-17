@@ -326,7 +326,7 @@ export default function AdminEnquiryDetailPage() {
                     <dd className="text-[#172B36]">{enquiry.pickupLocation || "—"}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#52636D]">Destination</dt>
+                    <dt className="text-xs text-[#52636D]">{SERVICE_META[enquiry.serviceType].destinationField?.label ?? "Destination"}</dt>
                     <dd className="text-[#172B36]">{enquiry.destination || "—"}</dd>
                   </div>
                   <div>

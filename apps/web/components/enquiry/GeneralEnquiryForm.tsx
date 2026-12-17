@@ -83,6 +83,10 @@ export function GeneralEnquiryForm() {
       });
 
       const body = await res.json();
+      if (body?.demoMode) {
+        setServerError(body.message);
+        return;
+      }
       if (!res.ok) {
         setServerError(
           body?.error?.message || "Unable to submit your enquiry. Please check your details.",
@@ -266,13 +270,13 @@ export function GeneralEnquiryForm() {
 
         <div>
           <label htmlFor="ge-destination" className="block text-sm font-semibold text-[#172B36]">
-            Destination / Travel Location
+            {SERVICE_META[selectedService]?.destinationField?.label ?? "Destination / Travel Location"}
           </label>
           <input
             id="ge-destination"
             type="text"
             {...register("destination")}
-            placeholder="Destination city or airport"
+            placeholder={SERVICE_META[selectedService]?.destinationField?.placeholder ?? "Destination city or airport"}
             className="mt-1.5 w-full rounded-md border border-[#E2DED5] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#172B36] focus:border-[#0D506E] focus:bg-white focus:outline-none"
           />
           {errors.destination && (
@@ -324,7 +328,7 @@ export function GeneralEnquiryForm() {
             id="ge-message"
             rows={4}
             {...register("message")}
-            placeholder="Share trip duration, return date, luggage requirements or special requests..."
+            placeholder={SERVICE_META[selectedService]?.notesHint ?? "Share trip duration, return date, luggage requirements or special requests..."}
             className="mt-1.5 w-full rounded-md border border-[#E2DED5] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#172B36] focus:border-[#0D506E] focus:bg-white focus:outline-none"
           />
           {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>}

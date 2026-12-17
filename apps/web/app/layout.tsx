@@ -47,6 +47,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "Organization",
     name: businessConfig.name,
+    telephone: businessConfig.phone,
+    email: businessConfig.email,
+    address: businessConfig.address,
+    taxID: businessConfig.gstin,
+    founder: businessConfig.leadership.map(({name})=>({"@type":"Person", name})),
     url: businessConfig.siteUrl,
   };
 

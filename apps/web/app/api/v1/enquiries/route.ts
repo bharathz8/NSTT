@@ -27,7 +27,7 @@ export async function POST(request: Request) {
         createdAt: new Date().toISOString(),
         demoMode: true,
         message:
-          "Thank you for your enquiry. Our team will review your requirements and contact you. (Frontend demo mode — connect backend API for database persistence.)",
+          "This form is in preview mode. Your enquiry was not sent. Please call or message our team on WhatsApp to request a quote.",
       },
       { status: 201 },
     );

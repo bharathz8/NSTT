@@ -1,0 +1,76 @@
+.controls {
+  display: none;
+}
+.slider {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 767px) {
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    color: #082b3d;
+  }
+  .controls select {
+    min-width: 0;
+    flex: 1;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    background: transparent;
+  }
+  .controls span {
+    font-size: 12px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    margin-inline: 6px;
+    color: #52636d;
+  }
+  .controls button {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    background: #082b3d;
+    color: #ffda9f;
+  }
+  .controls button:disabled {
+    background: #edeae2;
+    color: #64727b;
+  }
+  .slider .track {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .track > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .track:focus-within {
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+    .controls button {
+      transition:
+        background-color 0.25s,
+        transform 0.2s;
+    }
+    .controls button:active {
+      transform: scale(0.92);
+    }
+  }
+}

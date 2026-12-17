@@ -23,7 +23,7 @@ export default function HomePage() {
       <CinematicHero />
       <JourneySelector />
       <BrandIntroduction />
-      <TravelServicesSection />
+      <TravelServicesSection compact />
       <JourneyStorytelling />
       <CorporateHighlightSection />
       <VehicleShowcase />

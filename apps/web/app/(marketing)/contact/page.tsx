@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { GeneralEnquiryForm } from "@/components/enquiry/GeneralEnquiryForm";
 import { useContactActions } from "@/components/ui/ContactContext";
@@ -14,14 +14,14 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact Us"
-        title="Speak With Our Travel Coordinators"
-        description="Reach out via phone, WhatsApp, email or our online enquiry form. We are ready to assist with individual and corporate travel requirements."
+        title="Contact our Bengaluru office"
+        description="Call, email or message our Jayanagar team about your trip, employee routes or a transport tender."
         breadcrumbs={[{ label: "Contact Us" }]}
       />
 
       <section className="py-16 md:py-24">
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-4">
+          <div className="min-w-0 space-y-6 lg:col-span-4">
             <div className="rounded-lg border border-[#E2DED5] bg-white p-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#0D506E]">
                 Direct Channels
@@ -33,6 +33,10 @@ export default function ContactPage() {
               )}
 
               <div className="mt-5 space-y-4">
+                <p className="flex items-center gap-3 rounded-md bg-brand-dark p-4 text-sm font-semibold text-white">
+                  <Clock className="text-brand-accent" size={20} />
+                  Office hours {businessConfig.hours}
+                </p>
                 <button
                   type="button"
                   onClick={triggerPhone}
@@ -75,8 +79,9 @@ export default function ContactPage() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#52636D]">
                       Email
                     </p>
-                    <p className="mt-0.5 break-all text-sm font-semibold text-[#172B36]">
-                      {businessConfig.email}
+                    <p className="mt-0.5 text-[13px] font-semibold text-[#172B36] [overflow-wrap:anywhere]">
+                      {businessConfig.email.split("@")[0]}@<wbr />
+                      {businessConfig.email.split("@")[1]}
                     </p>
                   </div>
                 </button>
@@ -88,6 +93,14 @@ export default function ContactPage() {
                       Office Address
                     </p>
                     <p className="mt-0.5 text-sm text-[#172B36]">{businessConfig.address}</p>
+                    <a
+                      className="mt-3 inline-block text-sm font-bold text-brand-primary underline underline-offset-4"
+                      href={businessConfig.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Search Google Maps
+                    </a>
                   </div>
                 </div>
               </div>

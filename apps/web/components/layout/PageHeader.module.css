@@ -1,0 +1,136 @@
+.scene,
+.simple {
+  margin-top: 5rem;
+  position: relative;
+}
+.scene {
+  display: grid;
+  align-items: center;
+  min-height: clamp(26rem, 35vw, 44rem);
+  padding-block: 4rem;
+  background: #071f2a;
+  color: white;
+  isolation: isolate;
+}
+.scene img {
+  object-fit: cover;
+  object-position: 76% 40%;
+  z-index: -2;
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #051924ee, #061e2ab0 32%, transparent 69%);
+}
+.scene .copy {
+  width: 42%;
+  max-width: 31rem;
+}
+.scene h1 {
+  font-size: clamp(3rem, 5vw, 5.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.scene em {
+  display: block;
+  color: #ffda9f;
+  font:
+    italic 1.03em/1.12 Georgia,
+    serif;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+  margin-bottom: 1rem;
+  color: #ffd493;
+}
+.kicker::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+}
+.copy > p {
+  font-size: clamp(1rem, 1.22vw, 1.17rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.scene .copy > p {
+  margin-top: 1.4rem;
+  color: #f4f7f9;
+}
+.simple {
+  padding: 2rem 0 3rem;
+  background: linear-gradient(110deg, #fbfaf7, #f3eee4);
+  border-bottom: 1px solid #dedacf;
+}
+.simple .copy {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6%;
+}
+.simple .kicker {
+  color: #87591e;
+}
+.simple h1 {
+  font-size: clamp(2.3rem, 3.6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.simple .copy > p {
+  color: #415964;
+}
+@media (max-width: 1000px) {
+  .scene .copy {
+    width: 53%;
+  }
+  .scene::before {
+    background: linear-gradient(90deg, #051924f7, #061e2aba 44%, transparent 85%);
+  }
+}
+@media (max-width: 767px) {
+  .simple,
+  .scene {
+    margin-top: 5rem;
+  }
+  .simple {
+    padding: 1.5rem 0 2rem;
+  }
+  .simple .copy {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .scene {
+    padding: clamp(12rem, 48vw, 18rem) 0 2rem;
+    min-height: auto;
+  }
+  .scene img {
+    height: clamp(15rem, 60vw, 23rem) !important;
+    object-position: 90% center;
+  }
+  .scene::before {
+    background: linear-gradient(transparent 47%, #071f2a 99%) top/100% clamp(15rem, 60vw, 23rem)
+      no-repeat;
+  }
+  .scene .copy {
+    width: 100%;
+  }
+  .scene h1 {
+    font-size: clamp(2.45rem, 8vw, 3rem);
+  }
+  .scene .copy > p {
+    margin-top: 0.9rem;
+  }
+  .kicker {
+    margin-bottom: 0.65rem;
+  }
+}

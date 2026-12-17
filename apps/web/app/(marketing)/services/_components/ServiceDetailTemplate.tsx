@@ -1,3 +1,4 @@
+import { servicePhotos } from "@/config/photos";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -16,8 +17,6 @@ export interface ServiceDetailConfig {
   eyebrow: string;
   headline: string;
   heroDescription: string;
-  image: string;
-  imageAlt: string;
   overview: string[];
   useCases: string[];
   suitableVehicles: VehicleCategory[];
@@ -41,8 +40,7 @@ export function ServiceDetailTemplate({ config }: { config: ServiceDetailConfig 
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#082B3D] shadow-md">
               <EditorialVisual
-                src={config.image}
-                alt={config.imageAlt}
+                {...servicePhotos[config.serviceType]}
                 fallbackTitle={meta.label}
                 fallbackSubtitle={config.eyebrow}
               />
@@ -104,10 +102,7 @@ export function ServiceDetailTemplate({ config }: { config: ServiceDetailConfig 
               {config.suitableVehicles.map((cat) => {
                 const v = VEHICLE_META[cat];
                 return (
-                  <div
-                    key={cat}
-                    className="rounded-lg border border-[#E2DED5] bg-[#F8F7F4] p-4"
-                  >
+                  <div key={cat} className="rounded-lg border border-[#E2DED5] bg-[#F8F7F4] p-4">
                     <h3 className="font-editorial text-lg font-semibold text-[#172B36]">
                       {v.label}
                     </h3>
@@ -140,8 +135,8 @@ export function ServiceDetailTemplate({ config }: { config: ServiceDetailConfig 
               </h2>
               <ol className="mt-5 space-y-4 text-sm text-[#52636D]">
                 <li>
-                  <strong className="text-[#172B36]">1. Share Your Requirements:</strong> Submit your
-                  pickup, destination, date and passenger count.
+                  <strong className="text-[#172B36]">1. Share Your Requirements:</strong> Submit
+                  your pickup, destination, date and passenger count.
                 </li>
                 <li>
                   <strong className="text-[#172B36]">2. Receive Reference Number:</strong> Your

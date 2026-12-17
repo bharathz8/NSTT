@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SERVICE_META, SERVICE_TYPES } from "@ns-tours/shared";
 import { businessConfig } from "@/config/business";
 import { useContactActions } from "../ui/ContactContext";
@@ -10,6 +10,7 @@ import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const { triggerEmail, triggerPhone, triggerWhatsApp } = useContactActions();
+  const [open, setOpen] = React.useState("");
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
@@ -20,14 +21,14 @@ export function Footer() {
 
   return (
     <footer className="bg-[#082B3D] text-[#F8F7F4]">
-      <div className="container-editorial py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-editorial pt-8 pb-[calc(5rem+env(safe-area-inset-bottom))] md:py-14">
+        <div className="grid gap-2 md:gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
             <Link href="/" className="inline-block">
               <BrandLogo variant="light" className="h-11 w-auto" />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-[#F8F7F4]/75">
+            <p className="mt-4 hidden md:block text-sm leading-relaxed text-[#F8F7F4]/75">
               Comfortable, reliable and professionally managed travel and corporate transportation
               solutions tailored to your journey.
             </p>
@@ -40,10 +41,24 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
+            <button
+              type="button"
+              className="flex w-full items-center justify-between border-b border-white/20 py-3 text-left text-sm font-semibold md:hidden"
+              aria-expanded={open === "Explore"}
+              onClick={() => setOpen(open === "Explore" ? "" : "Explore")}
+            >
+              Explore
+              <span aria-hidden className="text-lg text-brand-accent">
+                {open === "Explore" ? "−" : "+"}
+              </span>
+            </button>
+            <h3 className="hidden md:block text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F8F7F4]/80">
+            <ul
+              data-expanded={open === "Explore"}
+              className="hidden data-[expanded=true]:block md:block mt-4 space-y-2.5 text-sm text-[#F8F7F4]/80"
+            >
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
                   Home
@@ -65,6 +80,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/careers" className="hover:text-white transition-colors">
+                  Careers
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
@@ -74,10 +94,24 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
+            <button
+              type="button"
+              className="flex w-full items-center justify-between border-b border-white/20 py-3 text-left text-sm font-semibold md:hidden"
+              aria-expanded={open === "Travel Services"}
+              onClick={() => setOpen(open === "Travel Services" ? "" : "Travel Services")}
+            >
+              Travel Services
+              <span aria-hidden className="text-lg text-brand-accent">
+                {open === "Travel Services" ? "−" : "+"}
+              </span>
+            </button>
+            <h3 className="hidden md:block text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
               Travel Services
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F8F7F4]/80">
+            <ul
+              data-expanded={open === "Travel Services"}
+              className="hidden data-[expanded=true]:block md:block mt-4 space-y-2.5 text-sm text-[#F8F7F4]/80"
+            >
               {SERVICE_TYPES.map((type) => (
                 <li key={type}>
                   <Link
@@ -93,10 +127,24 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
+            <button
+              type="button"
+              className="flex w-full items-center justify-between border-b border-white/20 py-3 text-left text-sm font-semibold md:hidden"
+              aria-expanded={open === "Direct Enquiries"}
+              onClick={() => setOpen(open === "Direct Enquiries" ? "" : "Direct Enquiries")}
+            >
+              Direct Enquiries
+              <span aria-hidden className="text-lg text-brand-accent">
+                {open === "Direct Enquiries" ? "−" : "+"}
+              </span>
+            </button>
+            <h3 className="hidden md:block text-xs font-semibold uppercase tracking-widest text-[#C9A66B]">
               Direct Enquiries
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#F8F7F4]/80">
+            <ul
+              data-expanded={open === "Direct Enquiries"}
+              className="hidden data-[expanded=true]:block md:block mt-4 space-y-3 text-sm text-[#F8F7F4]/80"
+            >
               <li>
                 <button
                   type="button"
@@ -124,20 +172,35 @@ export function Footer() {
                   className="flex items-center gap-2.5 text-left hover:text-white transition-colors"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#C9A66B]" />
-                  <span className="break-all">{businessConfig.email}</span>
+                  <span className="[overflow-wrap:anywhere]">
+                    {businessConfig.email.split("@")[0]}@<wbr />
+                    {businessConfig.email.split("@")[1]}
+                  </span>
                 </button>
               </li>
               <li className="flex items-start gap-2.5 text-[#F8F7F4]/70">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A66B]" />
-                <span>{businessConfig.address}</span>
+                <a
+                  href={businessConfig.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  {businessConfig.address}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Clock size={16} className="text-brand-accent" /> Office hours{" "}
+                {businessConfig.hours}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#F8F7F4]/65 sm:flex-row sm:items-center">
+        <div className="mt-6 md:mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#F8F7F4]/65 sm:flex-row sm:items-center">
           <p>
-            &copy; {currentYear} {businessConfig.name}. All rights reserved.
+            &copy; {currentYear} {businessConfig.name}. All rights reserved.{" "}
+            <span className="ml-2 inline-block">GSTIN {businessConfig.gstin}</span>
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {socialLinks.map((social) => (
